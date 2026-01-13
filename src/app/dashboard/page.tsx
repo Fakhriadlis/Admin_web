@@ -14,8 +14,6 @@ export default function Dashboard() {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        phone: '',
-        password: '',
     });
 
     useEffect(() => {
@@ -48,11 +46,11 @@ export default function Dashboard() {
             const data = await res.json();
 
             if (!res.ok) {
-                throw new Error(data.error || 'Failed to create doctor');
+                throw new Error(data.error || 'Failed to whitelist doctor');
             }
 
-            setMessage(`Doctor successfully created! Share Code: ${data.shareCode}`);
-            setFormData({ name: '', email: '', phone: '', password: '' });
+            setMessage(`Doctor email whitelisted successfully! They can now register.`);
+            setFormData({ name: '', email: '' });
         } catch (err: any) {
             setError(err.message);
         } finally {
@@ -89,15 +87,15 @@ export default function Dashboard() {
                 <div className="px-4 py-6 sm:px-0">
                     <div className="bg-white shadow overflow-hidden sm:rounded-lg">
                         <div className="px-4 py-5 sm:px-6">
-                            <h2 className="text-lg leading-6 font-medium text-gray-900">Add New Doctor</h2>
+                            <h2 className="text-lg leading-6 font-medium text-gray-900">Whitelist New Doctor</h2>
                             <p className="mt-1 max-w-2xl text-sm text-gray-500">
-                                Create a new account for a doctor.
+                                Whitelist a doctor's email so they can register themselves.
                             </p>
                         </div>
                         <div className="border-t border-gray-200 px-4 py-5 sm:p-6">
                             <form onSubmit={handleSubmit} className="space-y-6 max-w-lg">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700">Full Name</label>
+                                    <label className="block text-sm font-medium text-gray-700">Full Name (Reference)</label>
                                     <input
                                         type="text"
                                         name="name"
@@ -117,31 +115,6 @@ export default function Dashboard() {
                                         value={formData.email}
                                         onChange={handleChange}
                                         className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">Phone Number (Optional)</label>
-                                    <input
-                                        type="tel"
-                                        name="phone"
-                                        value={formData.phone}
-                                        onChange={handleChange}
-                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">Password</label>
-                                    <input
-                                        type="text"
-                                        name="password"
-                                        required
-                                        minLength={6}
-                                        value={formData.password}
-                                        onChange={handleChange}
-                                        className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2 focus:ring-blue-500 focus:border-blue-500"
-                                        placeholder="Set initial password"
                                     />
                                 </div>
 
@@ -171,7 +144,7 @@ export default function Dashboard() {
                                         disabled={loading}
                                         className="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400"
                                     >
-                                        {loading ? 'Creating...' : 'Create Doctor Account'}
+                                        {loading ? 'Processing...' : 'Whitelist Doctor Email'}
                                     </button>
                                 </div>
                             </form>
